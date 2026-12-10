@@ -29,7 +29,7 @@
     <section class="wrap hero" id="top">
       <h1>Botong Qu</h1>
       <p class="role">MSE Robotics · Johns Hopkins University</p>
-      <p class="intro">I build robots that perceive, plan and act safely. My work spans <strong>robot learning &amp; embodied AI</strong>, <strong>safe autonomy</strong> and <strong>robotic manipulation</strong>. At JHU I work with <strong>Prof. Haimin Hu</strong> on safety filters for human drivers. Before that I earned a B.Eng. in Mechanical Engineering at <strong>Tongji University</strong> and interned on autonomous parking at <strong>Mercedes-Benz</strong>.</p>
+      <p class="intro">I build robots that perceive, plan and act safely. My work spans <strong>robot learning &amp; embodied AI</strong>, <strong>safe autonomy</strong> and <strong>robotic manipulation</strong>. At JHU I work with <strong>Prof. Haimin Hu</strong> on safety filters that coach human drivers (Cog-SF, under review at RSS). Before that I earned a B.Eng. in Mechanical Engineering at <strong>Tongji University</strong> and interned on autonomous parking at <strong>Mercedes-Benz</strong>.</p>
       <p class="links">
         <a href="mailto:bqu2@jh.edu">bqu2@jh.edu</a>
         <a href="https://github.com/2024828">GitHub</a>
@@ -41,28 +41,41 @@
       <h2 id="projects-title">Projects</h2>
 
       <!-- 1. Cog-SF -->
-      <article class="project">
-        <figure class="cover"><a href="assets/img/cogsf-pipeline.svg"><img src="assets/img/cogsf-pipeline.svg" alt="Cog-SF pipeline: scene, candidate cues, safety and performance value models, human driver, HCSF safety filter" loading="lazy"></a></figure>
+      <article class="project featured">
+        <figure class="cover"><a href="assets/img/cogsf-storyboard.jpg"><img src="assets/img/cogsf-storyboard.jpg" alt="A driver in the simulator rig hears “Brake now.”; with the physical layer alone the filter brakes for the driver, with Cog-SF the driver brakes and no correction is needed" loading="lazy"></a></figure>
         <div class="body">
-          <p class="meta">2026 · Johns Hopkins University · Advisor: Prof. Haimin Hu</p>
-          <h3>Cog-SF: Cognitive Safety Filter for Human Racing Drivers</h3>
-          <p class="authors">Honghao Zhao, Siwen Hu, <b>Botong Qu</b>, Yanbin Wang, Donggeon David Oh, Haimin Hu · <i>manuscript in preparation</i></p>
-          <p class="lead">A safety filter usually takes over the controls when a human is about to make a mistake. Cog-SF acts earlier: it tells the driver what to do, in a short spoken cue, so that the filter rarely needs to step in.</p>
-          <dl class="mr">
-            <div><dt>Method</dt><dd>A VLM proposes candidate cues from the windshield view. Two learned value models (CLIP + Transformer) score each cue: <i>V<sub>θ</sub></i> predicts whether following it keeps the human-centric safety filter (HCSF) quiet, and <i>V<sub>perf</sub></i> predicts track progress and overtakes. The system speaks the best cue among those judged safe.</dd></div>
-            <div><dt>Results</dt><dd>We collected a GPU-parallel simulation dataset of cue → action → HCSF rollouts and deployed the cue selector live in Assetto Corsa with a steering-wheel rig for a user study. My part: the data-collection pipeline, scenario design and its parameters.</dd></div>
-          </dl>
-          <ul class="stats">
-            <li><b>93.5k</b><span>cue–action decisions</span></li>
-            <li><b>10</b><span>seeds per decision</span></li>
-            <li><b>Live</b><span>in Assetto Corsa</span></li>
-          </ul>
+          <div class="main">
+            <p class="meta">2026 · Johns Hopkins University, Alliance AI Lab · Advisor: Prof. Haimin Hu</p>
+            <h3>Cog-SF: Cognitive Safety Filter</h3>
+            <p class="subtitle">A Multimodal Copilot for Trustworthy Human–Robot Teaming at the Limit</p>
+            <p class="badges"><span class="badge">Under review · RSS</span><span class="badge soft">Co-first author</span></p>
+            <p class="authors">Honghao Zhao*, Siwen Hu*, <b>Botong Qu*</b>, Yanbin Wang, Donggeon David Oh, Haimin Hu<br><span class="note">* equal contribution</span></p>
+            <p class="lead">A safety filter keeps a human–robot team safe by overriding the human, but every takeover costs trust and agency. Cog-SF <i>speaks before it steers</i>: a cognitive layer gives the driver a brief spoken cue such as “Brake now.” or stays silent, and the physical safety filter (HCSF) steps in only as a last resort.</p>
+            <dl class="mr">
+              <div><dt>Method</dt><dd>Reachability analysis in the joint language–physical space scores each cue by how the human responds to it and how much the physical layer would still have to correct. A teacher VLM proposes cues for simulated scenes; each cue is rolled out 10 times through HCSF to label safety (<i>V<sub>θ</sub></i>) and progress (<i>V<sub>p</sub></i>). Transformer critics over image, cue and state learn these labels and choose what to say every 0.2 s.</dd></div>
+              <div><dt>Results</dt><dd>In an 18-participant pilot study in Assetto Corsa, drivers were faster with Cog-SF than with the physical filter alone, and 13 of 18 said its cues helped them drive most safely; none chose a VLM-only baseline. Physical interventions fell by about 26% (a trend, not yet significant).</dd></div>
+              <div><dt>My role</dt><dd>Built the large-scale simulation data-collection pipeline: scenario design, danger-case generation and collection parameters.</dd></div>
+            </dl>
+          </div>
+          <aside class="side">
+            <ul class="stats">
+              <li><b>−20.4 s</b><span>median completion time</span></li>
+              <li><b>+8.4 km/h</b><span>median mean speed</span></li>
+              <li><b>13 / 18</b><span>chose Cog-SF cues as safest</span></li>
+              <li><b>N = 18</b><span>pilot user study</span></li>
+            </ul>
+            <div class="thumbs">
+              <a href="assets/img/cogsf-overview.jpg" class="wide"><img src="assets/img/cogsf-overview.jpg" alt="Cog-SF system overview: offline learning of value models, online cognitive layer and physical layer" loading="lazy"></a>
+              <a href="assets/img/cogsf-time.svg"><img src="assets/img/cogsf-time.svg" alt="Change in completion time per participant: Cog-SF vs VLM baseline" loading="lazy"></a>
+              <a href="assets/img/cogsf-choice.svg"><img src="assets/img/cogsf-choice.svg" alt="Which system's cues helped drivers most: 13 chose Cog-SF" loading="lazy"></a>
+            </div>
+          </aside>
         </div>
       </article>
 
       <!-- 2. Thesis -->
       <article class="project">
-        <figure class="cover"><a href="assets/img/truss-real.jpg"><img src="assets/img/truss-real.jpg" alt="UR5 robot assembling a truss structure from printed bars and connectors" loading="lazy"></a></figure>
+        <figure class="cover"><a href="assets/img/truss-real.jpg"><img class="natural" src="assets/img/truss-real.jpg" alt="UR5 robot assembling a truss structure from printed bars and connectors" loading="lazy"></a></figure>
         <div class="body">
           <p class="meta">2025–2026 · Tongji University · Bachelor's thesis</p>
           <h3>Autonomous Assembly Planning for Space Truss Structures</h3>
@@ -104,7 +117,7 @@
 
       <!-- 4. Lung radiotherapy -->
       <article class="project">
-        <figure class="cover"><a href="assets/img/lung-pred.jpg"><img class="contain" src="assets/img/lung-pred.jpg" alt="Predicted versus actual mid-treatment PET SUV map of a lung tumor" loading="lazy"></a></figure>
+        <figure class="cover"><a href="assets/img/lung-pipeline.jpg"><img src="assets/img/lung-pipeline.jpg" alt="Pipeline: PET/CT input, risk sub-region delineation, and predicted versus actual mid-treatment PET response" loading="lazy"></a></figure>
         <div class="body">
           <p class="meta">2025 · Tongji University · Project leader · Advisor: Prof. Chunyan Duan</p>
           <h3>Deep Learning and Multimodal Data–Based System for Precision Lung Tumor Radiotherapy</h3>
@@ -119,16 +132,16 @@
             <li><b>Silver</b><span>national innovation competition</span></li>
           </ul>
           <div class="thumbs">
-            <a href="assets/img/lung-swin.jpg"><img src="assets/img/lung-swin.jpg" alt="3-D Swin-UNet architecture" loading="lazy"></a>
-            <a href="assets/img/lung-petct.jpg"><img src="assets/img/lung-petct.jpg" alt="PET/CT slice with tumor highlighted" loading="lazy"></a>
-            <a href="assets/img/lung-cluster.jpg"><img src="assets/img/lung-cluster.jpg" alt="Tumor and its clustered sub-regions" loading="lazy"></a>
+            <a href="assets/img/lung-swin.jpg"><img class="fit" src="assets/img/lung-swin.jpg" alt="3-D Swin-UNet architecture" loading="lazy"></a>
+            <a href="assets/img/lung-registration.jpg"><img class="fit" src="assets/img/lung-registration.jpg" alt="PET, CT and dose registration pipeline" loading="lazy"></a>
+            <a href="assets/img/lung-kdnet.jpg"><img class="fit" src="assets/img/lung-kdnet.jpg" alt="Kd-Net voxel-level response classifier" loading="lazy"></a>
           </div>
         </div>
       </article>
 
       <!-- 5. HVAC RL -->
       <article class="project">
-        <figure class="cover"><a href="assets/img/hvac-rl.svg"><img src="assets/img/hvac-rl.svg" alt="Reinforcement learning loop between an agent and a building cooling plant" loading="lazy"></a></figure>
+        <figure class="cover"><a href="assets/img/hvac-pipeline.jpg"><img src="assets/img/hvac-pipeline.jpg" alt="Four-step pipeline and field result: cooling-side COP of baseline control, Q-learning and DQN" loading="lazy"></a></figure>
         <div class="body">
           <p class="meta">2024–2025 · Tongji University · Project leader · Advisor: Prof. Zhengwei Li</p>
           <h3>Energy-Efficient Operation of Air-Conditioning Systems via Reinforcement Learning</h3>
@@ -142,9 +155,6 @@
             <li><b>~40×</b><span>faster convergence</span></li>
             <li><b>3rd Prize</b><span>“Challenge Cup”, Shanghai</span></li>
           </ul>
-          <div class="thumbs">
-            <a href="assets/img/hvac-results.jpg"><img src="assets/img/hvac-results.jpg" alt="Field results: power distribution and model fit" loading="lazy"></a>
-          </div>
         </div>
       </article>
     </section>
