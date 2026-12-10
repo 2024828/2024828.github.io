@@ -1,6 +1,6 @@
 # Botong Qu — academic homepage
 
-A minimal, black-and-white, text-only English-language academic website for GitHub Pages. Public email: **bqu2@jh.edu**. All assets are included; no package installation, build step, JavaScript, remote fonts, or tracking is required.
+A clean, single-page English academic homepage for GitHub Pages: intro, five illustrated projects (overview · method · results), experience, awards and contact. Plain HTML + CSS, no build step, no JavaScript, no tracking. Project images are in `assets/img/`.
 
 ## Publish on GitHub Pages
 
@@ -22,7 +22,7 @@ Open `index.html` directly in your browser. It works without a server or an inte
 
 - Edit text in `index.html`; update the appearance in `styles.css`.
 - To change the public email, replace **every** occurrence of `bqu2@jh.edu` in `index.html`, including the `mailto:` links. Update this README too.
-- Add verified project descriptions and links in the Projects section. It currently invites readers to request details by email.
+- Each project is one `<article class="project">` in `index.html`: cover image, meta line, title, lead, Method/Results, stat chips and thumbnails.
 - A Publications section is deliberately omitted. If you add one, use accurate citations and distinguish published/accepted work, preprints, and work under review.
 - Add a CV, portrait, GitHub profile, or scholar profile only when you have the actual files or verified URLs. No placeholder profile links are included.
 - Dates, internship responsibilities beyond autonomous parking, project outcomes, publication claims, and additional credentials have not been invented.
@@ -33,7 +33,8 @@ After changes, commit to `main`; GitHub Pages will redeploy the site.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Text-only homepage content |
+| `index.html` | Homepage content |
+| `assets/img/` | Project figures and diagrams |
 | `styles.css` | Responsive layout, focus styles, reduced-motion and print support |
 | `.nojekyll` | Serves the static files without Jekyll processing |
 | `README.md` | Setup and editing instructions |

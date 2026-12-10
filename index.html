@@ -3,82 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Botong Qu — MSE Robotics student at Johns Hopkins University. Research interests in robot learning, embodied AI, autonomous systems and safety, and surgical and magnetic robotics.">
+  <meta name="description" content="Botong Qu — MSE Robotics student at Johns Hopkins University working on robot learning, embodied AI and safe autonomy.">
   <meta name="theme-color" content="#ffffff">
   <title>Botong Qu | Robotics</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EBQ%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="header-inner">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Botong Qu</a>
       <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#awards">Awards</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero container" id="home" aria-labelledby="page-title">
-      <div class="hero-copy">
-        
-        <h1 id="page-title">Botong Qu</h1>
-        <p class="hero-role">MSE Robotics Student<br><span>Johns Hopkins University</span></p>
-        <a class="email-link" href="mailto:bqu2@jh.edu">bqu2@jh.edu</a>
-      </div>
+    <!-- Intro -->
+    <section class="wrap hero" id="top">
+      <h1>Botong Qu</h1>
+      <p class="role">MSE Robotics · Johns Hopkins University</p>
+      <p class="intro">I build robots that perceive, plan and act safely. My work spans <strong>robot learning &amp; embodied AI</strong>, <strong>safe autonomy</strong> and <strong>robotic manipulation</strong>. At JHU I work with <strong>Prof. Haimin Hu</strong> on safety filters for human drivers. Before that I earned a B.Eng. in Mechanical Engineering at <strong>Tongji University</strong> and interned on autonomous parking at <strong>Mercedes-Benz</strong>.</p>
+      <p class="links">
+        <a href="mailto:bqu2@jh.edu">bqu2@jh.edu</a>
+        <a href="https://github.com/2024828">GitHub</a>
+      </p>
     </section>
 
-    <section class="section container" id="about" aria-labelledby="about-title">
-      <div class="section-label"><h2 id="about-title">About</h2></div>
-      <div class="section-body prose">
-        <p>I am an MSE Robotics student at <strong>Johns Hopkins University</strong>. I received my B.S. in Mechanical Engineering from <strong>Tongji University</strong>.</p>
-        <p>My research interests span robot learning, embodied AI, autonomous systems and safety, and surgical and magnetic robotics. At Johns Hopkins, my research experience includes work with <strong>Haimin Hu</strong> and <strong>Axel Krieger</strong>. I also gained industry experience through an autonomous parking internship at <strong>Mercedes-Benz</strong>.</p>
-      </div>
-    </section>
+    <!-- Projects -->
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
 
-    <section class="section container" id="research" aria-labelledby="research-title">
-      <div class="section-label"><h2 id="research-title">Research</h2></div>
-      <div class="section-body research-grid">
-        <article class="research-item"><h3>Robot learning &amp; embodied AI</h3><p>Learning and decision-making for robots that interact with the physical world.</p></article>
-        <article class="research-item"><h3>Autonomous systems &amp; safety</h3><p>Safe, reliable behavior for autonomous systems operating in complex environments.</p></article>
-        <article class="research-item"><h3>Surgical &amp; magnetic robotics</h3><p>Robotic systems for surgical applications, including magnetic actuation and control.</p></article>
-      </div>
-    </section>
-
-    <section class="section container" id="experience" aria-labelledby="experience-title">
-      <div class="section-label"><h2 id="experience-title">Experience</h2></div>
-      <div class="section-body">
-        <article class="experience-item"><p class="item-kicker">Research</p><h3>Johns Hopkins University</h3><p>Research experience with Haimin Hu and Axel Krieger.</p></article>
-        <article class="experience-item"><p class="item-kicker">Industry</p><h3>Mercedes-Benz</h3><p>Autonomous parking internship.</p></article>
-        <div class="education-block">
-          <h3 class="education-heading">Education</h3>
-          <div class="education-row"><strong>Johns Hopkins University</strong><span>MSE Robotics · Student</span></div>
-          <div class="education-row"><strong>Tongji University</strong><span>B.S. Mechanical Engineering</span></div>
+      <!-- 1. Cog-SF -->
+      <article class="project">
+        <figure class="cover"><a href="assets/img/cogsf-pipeline.svg"><img src="assets/img/cogsf-pipeline.svg" alt="Cog-SF pipeline: scene, candidate cues, safety and performance value models, human driver, HCSF safety filter" loading="lazy"></a></figure>
+        <div class="body">
+          <p class="meta">2026 · Johns Hopkins University · Advisor: Prof. Haimin Hu</p>
+          <h3>Cog-SF: Cognitive Safety Filter for Human Racing Drivers</h3>
+          <p class="authors">Honghao Zhao, Siwen Hu, <b>Botong Qu</b>, Yanbin Wang, Donggeon David Oh, Haimin Hu · <i>manuscript in preparation</i></p>
+          <p class="lead">A safety filter usually takes over the controls when a human is about to make a mistake. Cog-SF acts earlier: it tells the driver what to do, in a short spoken cue, so that the filter rarely needs to step in.</p>
+          <dl class="mr">
+            <div><dt>Method</dt><dd>A VLM proposes candidate cues from the windshield view. Two learned value models (CLIP + Transformer) score each cue: <i>V<sub>θ</sub></i> predicts whether following it keeps the human-centric safety filter (HCSF) quiet, and <i>V<sub>perf</sub></i> predicts track progress and overtakes. The system speaks the best cue among those judged safe.</dd></div>
+            <div><dt>Results</dt><dd>We collected a GPU-parallel simulation dataset of cue → action → HCSF rollouts and deployed the cue selector live in Assetto Corsa with a steering-wheel rig for a user study. My part: the data-collection pipeline, scenario design and its parameters.</dd></div>
+          </dl>
+          <ul class="stats">
+            <li><b>93.5k</b><span>cue–action decisions</span></li>
+            <li><b>10</b><span>seeds per decision</span></li>
+            <li><b>Live</b><span>in Assetto Corsa</span></li>
+          </ul>
         </div>
-      </div>
+      </article>
+
+      <!-- 2. Thesis -->
+      <article class="project">
+        <figure class="cover"><a href="assets/img/truss-real.jpg"><img src="assets/img/truss-real.jpg" alt="UR5 robot assembling a truss structure from printed bars and connectors" loading="lazy"></a></figure>
+        <div class="body">
+          <p class="meta">2025–2026 · Tongji University · Bachelor's thesis</p>
+          <h3>Autonomous Assembly Planning for Space Truss Structures</h3>
+          <p class="lead">Large space trusses are still assembled with heavy human input. This thesis lets a robot arm decide <i>what to pick next</i> and <i>where to grasp it</i>, closing the loop from RGB-D perception to assembly.</p>
+          <dl class="mr">
+            <div><dt>Method</dt><dd><b>Sequence:</b> “assembly by disassembly” — a dynamic graph attention network fuses each part's point cloud (PointNet) with its physical attributes and predicts removal order; a centroid-distance prior in the loss keeps sequences physically feasible. <b>Grasp:</b> Contact-GraspNet with a principal-axis alignment filter and a centroid Gaussian re-weighting, so grasps sit square to the bar and near its center of mass.</dd></div>
+            <div><dt>Results</dt><dd>Feasible sequences for a hexahedral truss, assembled end-to-end by a UR10 in CoppeliaSim and a UR5 in the lab. Grasp success improved in both simulation and the real robot, with 10.5% faster inference.</dd></div>
+          </dl>
+          <ul class="stats">
+            <li><b>79.2 → 90.5%</b><span>real-robot grasp success</span></li>
+            <li><b>89.7 → 96.3%</b><span>grasp success in simulation</span></li>
+          </ul>
+          <div class="thumbs">
+            <a href="assets/img/truss-sim.jpg"><img src="assets/img/truss-sim.jpg" alt="UR10 assembling the truss in CoppeliaSim" loading="lazy"></a>
+            <a href="assets/img/truss-grasp.jpg"><img src="assets/img/truss-grasp.jpg" alt="Centroid Gaussian weighting on a truss bar" loading="lazy"></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Scout Mini / Donggun Lee -->
+      <article class="project">
+        <figure class="cover"><a href="assets/img/scout-robot.jpg"><img src="assets/img/scout-robot.jpg" alt="AgileX Scout Mini robot with a 3-D LiDAR" loading="lazy"></a></figure>
+        <div class="body">
+          <p class="meta">Summer 2025 · NC State University, GEARS program · PI: Prof. Donggun Lee</p>
+          <h3>Autonomous Mapping and Navigation with a Scout Mini Robot</h3>
+          <p class="authors">Lizilin Liang, <b>Botong Qu</b> · with Xinlei Zhang, Gabriel Chenevert, Donggun Lee</p>
+          <p class="lead">A four-wheel-drive ground robot that builds its own map of a building and then drives itself to goals in it.</p>
+          <dl class="mr">
+            <div><dt>Method</dt><dd>Helios-32 3-D LiDAR, IMU and wheel encoders on an AgileX Scout Mini, running ROS 2 with SLAM Toolbox for mapping and Nav2 (behavior-tree navigator, planner, controller, recovery) for navigation. Parameters were tuned in Gazebo worlds with off-road, indoor-maze and rough terrain before deployment.</dd></div>
+            <div><dt>Results</dt><dd>Consistent maps across all simulated worlds, with collision-free paths and recovery when blocked. In the real world we mapped the first floor of Fitts-Woolard Hall and the robot reached multiple goals without collision.</dd></div>
+          </dl>
+          <div class="thumbs">
+            <a href="assets/img/scout-map.jpg"><img src="assets/img/scout-map.jpg" alt="Occupancy-grid map of Fitts-Woolard Hall" loading="lazy"></a>
+            <a href="assets/img/scout-nav.jpg"><img src="assets/img/scout-nav.jpg" alt="Nav2 costmap avoiding obstacles in RViz" loading="lazy"></a>
+            <a href="assets/img/scout-hall.jpg"><img src="assets/img/scout-hall.jpg" alt="Robot navigating a hallway" loading="lazy"></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Lung radiotherapy -->
+      <article class="project">
+        <figure class="cover"><a href="assets/img/lung-pred.jpg"><img class="contain" src="assets/img/lung-pred.jpg" alt="Predicted versus actual mid-treatment PET SUV map of a lung tumor" loading="lazy"></a></figure>
+        <div class="body">
+          <p class="meta">2025 · Tongji University · Project leader · Advisor: Prof. Chunyan Duan</p>
+          <h3>Deep Learning and Multimodal Data–Based System for Precision Lung Tumor Radiotherapy</h3>
+          <p class="lead">Tumors do not respond uniformly to radiation. The system finds high-, mid- and low-risk sub-regions in a lung tumor and predicts how each will respond, so physicians can shape the dose accordingly.</p>
+          <dl class="mr">
+            <div><dt>Method</dt><dd>PET, CT and dose maps are registered into one voxel grid. Sub-regions are generated with a 3-D Swin-UNet and a UNet + GMM clustering model. Response is predicted at the image level (U-Net with a PatchGAN critic) and at the voxel level (Kd-Net classifier), wrapped in a web tool for clinicians.</dd></div>
+            <div><dt>Results</dt><dd>Predicted mid-treatment SUV maps closely match the real scans. The voxel classifier improved AUC by about 12–16% over conventional voxel classifiers; both prediction models were presented at AAPM 2024.</dd></div>
+          </dl>
+          <ul class="stats">
+            <li><b>1.59</b><span>voxel-wise RMSE (SUV)</span></li>
+            <li><b>+12–16%</b><span>AUC vs. baselines</span></li>
+            <li><b>Silver</b><span>national innovation competition</span></li>
+          </ul>
+          <div class="thumbs">
+            <a href="assets/img/lung-swin.jpg"><img src="assets/img/lung-swin.jpg" alt="3-D Swin-UNet architecture" loading="lazy"></a>
+            <a href="assets/img/lung-petct.jpg"><img src="assets/img/lung-petct.jpg" alt="PET/CT slice with tumor highlighted" loading="lazy"></a>
+            <a href="assets/img/lung-cluster.jpg"><img src="assets/img/lung-cluster.jpg" alt="Tumor and its clustered sub-regions" loading="lazy"></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. HVAC RL -->
+      <article class="project">
+        <figure class="cover"><a href="assets/img/hvac-rl.svg"><img src="assets/img/hvac-rl.svg" alt="Reinforcement learning loop between an agent and a building cooling plant" loading="lazy"></a></figure>
+        <div class="body">
+          <p class="meta">2024–2025 · Tongji University · Project leader · Advisor: Prof. Zhengwei Li</p>
+          <h3>Energy-Efficient Operation of Air-Conditioning Systems via Reinforcement Learning</h3>
+          <p class="lead">Building HVAC still runs on hand-tuned rules and wastes a large share of its energy. We trained an RL agent that runs the cooling plant directly, using sensors buildings already have.</p>
+          <dl class="mr">
+            <div><dt>Method</dt><dd>Lifecycle operating data are cleaned and turned into a state space; the agent sets pump frequency, valve opening and chilled-water temperature. Multi-level experience replay and expert-experience warm starts make RL converge fast enough for real use, and the reward balances energy, comfort and equipment health.</dd></div>
+            <div><dt>Results</dt><dd>A multi-objective control system that cut energy use while keeping comfort, with much faster convergence than plain RL.</dd></div>
+          </dl>
+          <ul class="stats">
+            <li><b>+25%</b><span>energy efficiency</span></li>
+            <li><b>~40×</b><span>faster convergence</span></li>
+            <li><b>3rd Prize</b><span>“Challenge Cup”, Shanghai</span></li>
+          </ul>
+          <div class="thumbs">
+            <a href="assets/img/hvac-results.jpg"><img src="assets/img/hvac-results.jpg" alt="Field results: power distribution and model fit" loading="lazy"></a>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <section class="section container" id="projects" aria-labelledby="projects-title">
-      <div class="section-label"><h2 id="projects-title">Projects</h2></div>
-      <div class="section-body prose"><p>For details about my research and engineering projects, please <a href="mailto:bqu2@jh.edu">contact me by email</a>.</p>
-        <!-- Add verified project titles, descriptions, and public links here when available. -->
-      </div>
+    <!-- Experience & Education -->
+    <section class="wrap section" id="experience" aria-labelledby="exp-title">
+      <h2 id="exp-title">Experience &amp; Education</h2>
+      <ul class="timeline">
+        <li><span class="when">2026 – now</span><div><b>Johns Hopkins University</b> — MSE in Robotics<br><span class="muted">Research with Prof. Haimin Hu (JHU Alliance AI Lab)</span></div></li>
+        <li><span class="when">Jan – Jun 2026</span><div><b>Mercedes-Benz R&amp;D China</b> — Autonomous Driving Software Intern<br><span class="muted">Remote and L4 parking POCs: requirements, vehicle state-machine logic, on-car testing and debugging</span></div></li>
+        <li><span class="when">Jul – Aug 2025</span><div><b>NC State University</b> — Research Assistant, GEARS program<br><span class="muted">ROS 2 mapping and navigation with Prof. Donggun Lee</span></div></li>
+        <li><span class="when">2022 – 2026</span><div><b>Tongji University</b> — B.Eng. Mechanical Design, Manufacturing &amp; Automation<br><span class="muted">GPA 4.38 / 5.0</span></div></li>
+        <li><span class="when">Aug 2024</span><div><b>University of Oxford</b> — Summer programme, New Frontiers of Science (Grade A)</div></li>
+      </ul>
     </section>
 
-    <!-- Optional Publications section: add only verified citations and clearly label preprints or work under review. -->
+    <!-- Awards -->
+    <section class="wrap section" id="awards" aria-labelledby="awards-title">
+      <h2 id="awards-title">Awards</h2>
+      <ul class="awards">
+        <li><span>2025</span>Silver Award, China International College Students' Innovation Competition</li>
+        <li><span>2025</span>Third Prize, 19th “Challenge Cup” National Extracurricular Academic Science &amp; Technology Competition (Shanghai)</li>
+        <li><span>2024</span>Second Prize, 14th Shanghai Undergraduate Advanced Drawing &amp; Innovative Design Competition</li>
+        <li><span>2024</span>Second Prize, 13th Shanghai Undergraduate Mechanical Engineering Innovation Competition</li>
+        <li><span>2023–24</span>Tongji University Scholarships (Yingfei; Outstanding Student)</li>
+      </ul>
+    </section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-inner">
-        <div><h2 id="contact-title">Contact</h2><p>For research inquiries and academic correspondence.</p></div>
-        <a class="contact-email" href="mailto:bqu2@jh.edu">bqu2@jh.edu</a>
-      </div>
+    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Happy to talk about research and collaboration: <a href="mailto:bqu2@jh.edu">bqu2@jh.edu</a></p>
     </section>
   </main>
-  <footer class="container site-footer"><p>Botong Qu <span aria-hidden="true">·</span> Academic homepage</p><a href="#home">Back to top</a></footer>
+
+  <footer class="wrap site-footer"><span>© 2026 Botong Qu</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
